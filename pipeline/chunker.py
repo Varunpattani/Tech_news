@@ -1,20 +1,35 @@
-# python -m pipeline.chunker
+# Document Chunker
+# Splits documents into small chunks for embedding
+# Each chunk keeps its metadata (title, link, source, date)
+# Now cleans documents through preprocessor first
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pipeline.preprocessor import clean_docs
+
 
 def create_chunks_of_docs(documents):
+    """
+    Clean documents, then split them into 400-token chunks
+    with 80-token overlap for context continuity.
+    """
+
+    # step 1: clean all documents (strip HTML, normalize, validate)
+    documents = clean_docs(documents)
+
+    # step 2: set up the text splitter
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 400,
-        chunk_overlap = 80,
+        chunk_size=400,
+        chunk_overlap=80,
         separators=["\n\n", "\n", ". ", " "]
     )
 
     chunks = []
 
+    # step 3: split each document into chunks
     for doc in documents:
         text = f"{doc['title']}\n\n{doc['summary']}"
         splits = splitter.split_text(text)
-        
+
         for split in splits:
             chunks.append({
                 "content": split,

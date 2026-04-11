@@ -1,5 +1,38 @@
+# Environment files
 .env
+.env.*
+!.env.example
+
+# Virtual environments
 venv/
-chroma_db/
+.venv/
+env/
+ENV/
+
+# Python caches and artifacts
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pycache_tmp/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local vector store/data artifacts
+chroma_db/
+chroma_db_fresh/
+chroma_test_tmp/
+chroma_db_backup_*/
+
+# Local debug/output artifacts
+debug_response.txt
+eval_output.txt
+*.log
+nul
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

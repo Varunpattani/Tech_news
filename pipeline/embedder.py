@@ -1,6 +1,6 @@
 import hashlib
-import chromadb
 from sentence_transformers import SentenceTransformer
+from pipeline.chroma_store import get_collection
 
 # load model once (reused across calls)
 print("Loading embedding model...")
@@ -8,8 +8,7 @@ model = SentenceTransformer("all-MiniLM-L6-v2")  # fast, free, good quality
 print("Model loaded!")
 
 # connect to ChromaDB
-client = chromadb.PersistentClient(path="./chroma_db")
-collection = client.get_or_create_collection("ai_news")
+collection = get_collection()
 
 def generate_id(link: str) -> str:
     # same URL = same ID = no duplicates

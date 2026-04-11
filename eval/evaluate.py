@@ -101,7 +101,7 @@ def evaluate():
         expected_keyword = test["expected_keyword"].lower()
 
         # retrieve top 5 chunks
-        chunks, metas = retrieve(query, n_results=5)
+        chunks, metas, distances = retrieve(query, n_results=5)
 
         # check 1 — did we retrieve from expected source?
         sources = [m["source"].lower() for m in metas]
